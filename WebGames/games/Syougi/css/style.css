@@ -1,0 +1,133 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #f1e8d5;
+    font-family: sans-serif;
+    text-align: center;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+h1 {
+    color: #382718;
+}
+
+.status {
+    margin: 15px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(9, 48px);
+    grid-template-rows: repeat(9, 48px);
+    border: 3px solid #4d2d13;
+    background: #d9a85d;
+}
+
+.cell {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #754b22;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+}
+
+.cell.selected {
+    background: #fff176;
+}
+
+.cell.legal {
+    background: #a5d6a7;
+}
+
+.cell.last-move {
+    background: #ffe082;
+}
+
+.piece {
+    display: inline-block;
+    color: #21160c;
+}
+
+.piece.enemy {
+    transform: rotate(180deg);
+}
+
+.piece.promoted {
+    color: #c62828;
+}
+
+.hand-area {
+    width: 90%;
+    max-width: 500px;
+    padding: 10px;
+    background: #e2c28c;
+    border: 2px solid #79552d;
+    border-radius: 8px;
+}
+
+.hand {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+}
+
+.hand-piece {
+    padding: 5px 10px;
+    border: 1px solid #79552d;
+    background: #fff0cb;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.hand-piece.selected {
+    background: #fff176;
+}
+
+.controls {
+    margin: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+@media (max-width: 520px) {
+    .board {
+        grid-template-columns: repeat(9, 9.5vw);
+        grid-template-rows: repeat(9, 9.5vw);
+    }
+
+    .cell {
+        width: 9.5vw;
+        height: 9.5vw;
+        font-size: 5.5vw;
+    }
+}

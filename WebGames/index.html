@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WebGames</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #202733;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* タイトル */
+        .main-header {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .main-header h1 {
+            font-size: 42px;
+            letter-spacing: 5px;
+            margin: 0;
+        }
+
+        .main-header p {
+            color: #aab7c4;
+        }
+
+        /* ゲーム一覧 */
+        #gameSelect {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .game-list {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .game-card {
+            background: #344152;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: #64b5f6;
+        }
+
+        .game-icon {
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 75px;
+            background: #293747;
+        }
+
+        .game-description {
+            padding: 15px;
+        }
+
+        .game-description h2 {
+            margin: 0 0 10px;
+        }
+
+        .game-description p {
+            color: #c0ccd8;
+            font-size: 14px;
+            min-height: 40px;
+        }
+
+        .play-button {
+            width: 100%;
+            padding: 12px;
+            background: #4979a5;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .play-button:hover {
+            background: #6098c9;
+        }
+
+        /* ゲーム画面 */
+        #gameScreen {
+            display: none;
+            width: 100%;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .game-toolbar {
+            height: 55px;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            background: #344152;
+        }
+
+        .game-toolbar button {
+            padding: 9px 15px;
+            background: #4979a5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .game-toolbar button:hover {
+            background: #6098c9;
+        }
+
+        #gameTitle {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #gameFrame {
+            width: 100%;
+            flex: 1;
+            border: none;
+            background: white;
+        }
+
+        .toolbar-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        @media (max-width: 500px) {
+
+            .main-header h1 {
+                font-size: 32px;
+            }
+
+            .game-list {
+                grid-template-columns: 1fr;
+            }
+
+            #gameTitle {
+                font-size: 14px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ゲーム選択画面 -->
+    <div id="gameSelect">
+
+        <header class="main-header">
+
+            <h1>WebGames</h1>
+
+            <p>GAME COLLECTION</p>
+
+            <p>遊びたいゲームを選択してください</p>
+
+        </header>
+
+        <div class="game-list">
+
+            <!-- 将棋 -->
+            <div class="game-card" data-game="shogi">
+
+                <div class="game-icon">
+                    ♟
+                </div>
+
+                <div class="game-description">
+
+                    <h2>将棋</h2>
+
+                    <p>
+                        CPUと対戦する将棋ゲームです。
+                    </p>
+
+                    <button class="play-button">
+                        プレイする
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- オセロ -->
+            <div class="game-card" data-game="othello">
+
+                <div class="game-icon">
+                    ⚫
+                </div>
+
+                <div class="game-description">
+
+                    <h2>オセロ</h2>
+
+                    <p>
+                        CPUと対戦するオセロゲームです。
+                    </p>
+
+                    <button class="play-button">
+                        プレイする
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- マンカラ -->
+            <div class="game-card" data-game="mancala">
+
+                <div class="game-icon">
+                    🟤
+                </div>
+
+                <div class="game-description">
+
+                    <h2>マンカラ</h2>
+
+                    <p>
+                        石を移動させて勝利を目指すゲームです。
+                    </p>
+
+                    <button class="play-button">
+                        プレイする
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- チェス -->
+            <div class="game-card" data-game="chess">
+
+                <div class="game-icon">
+                    ♔
+                </div>
+
+                <div class="game-description">
+
+                    <h2>チェス</h2>
+
+                    <p>
+                        CPUと対戦する本格的なチェスゲームです。
+                    </p>
+
+                    <button class="play-button">
+                        プレイする
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ゲーム起動画面 -->
+    <div id="gameScreen">
+
+        <div class="game-toolbar">
+
+            <span id="gameTitle">
+                ゲーム
+            </span>
+
+            <div class="toolbar-buttons">
+
+                <button id="fullscreenButton">
+                    全画面
+                </button>
+
+                <button id="backButton">
+                    ゲーム選択へ戻る
+                </button>
+
+            </div>
+
+        </div>
+
+        <iframe
+            id="gameFrame"
+            title="ゲーム画面"
+        ></iframe>
+
+    </div>
+
+
+    <script>
+
+        // ゲーム一覧
+        const games = {
+
+            shogi: {
+                name: "将棋",
+                path: "games/Syougi/index.html"
+            },
+
+            othello: {
+                name: "オセロ",
+                path: "games/othello/index.html"
+            },
+
+            mancala: {
+                name: "マンカラ",
+                path: "games/mancala/index.html"
+            },
+
+            chess: {
+                name: "チェス",
+                path: "games/Chess/index.html"
+            }
+
+        };
+
+
+        // HTML要素
+        const gameSelect =
+            document.getElementById("gameSelect");
+
+        const gameScreen =
+            document.getElementById("gameScreen");
+
+        const gameFrame =
+            document.getElementById("gameFrame");
+
+        const gameTitle =
+            document.getElementById("gameTitle");
+
+
+        // ゲーム起動
+        function startGame(gameId) {
+
+            const game = games[gameId];
+
+            if (!game) return;
+
+            gameTitle.textContent = game.name;
+
+            gameFrame.src = game.path;
+
+            gameSelect.style.display = "none";
+
+            gameScreen.style.display = "flex";
+
+        }
+
+
+        // ゲーム選択ボタン
+        document.querySelectorAll(".game-card")
+            .forEach(card => {
+
+                card.addEventListener("click", () => {
+
+                    const gameId = card.dataset.game;
+
+                    startGame(gameId);
+
+                });
+
+            });
+
+
+        // ゲーム選択画面に戻る
+        document.getElementById("backButton")
+            .addEventListener("click", () => {
+
+                gameFrame.src = "about:blank";
+
+                gameScreen.style.display = "none";
+
+                gameSelect.style.display = "block";
+
+            });
+
+
+        // 全画面表示
+        document.getElementById("fullscreenButton")
+            .addEventListener("click", () => {
+
+                if (!document.fullscreenElement) {
+
+                    gameScreen.requestFullscreen()
+                        .catch(error => {
+                            console.error(
+                                "全画面表示に失敗しました",
+                                error
+                            );
+                        });
+
+                } else {
+
+                    document.exitFullscreen();
+
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

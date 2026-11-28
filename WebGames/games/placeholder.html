@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ゲーム準備中</title>
+    <style>
+        body {
+            font-family: Meiryo, sans-serif;
+            background: #f1f5f9;
+            text-align: center;
+            padding: 80px 15px;
+            color: #334155;
+        }
+
+        .message {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 26px;
+        }
+
+        p {
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="message">
+
+        <h1 id="gameName">ゲーム準備中</h1>
+
+        <p>
+            このゲームの本体はまだ接続されていません。<br>
+            ゲームのプログラムを配置すると遊べるようになります。
+        </p>
+
+    </div>
+
+    <script>
+        const names = {
+            shogi: "将棋",
+            othello: "オセロ",
+            mancala: "マンカラ",
+            invader: "インベーダー"
+        };
+
+        const params = new URLSearchParams(location.search);
+        const gameId = params.get("game");
+
+        document.getElementById("gameName").textContent =
+            (names[gameId] || "ゲーム") + " - 準備中";
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>チェス CPU対戦</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script src="./js/ChessRules.js" defer></script>
+    <script src="./js/ChessBoard.js" defer></script>
+    <script src="./js/ChessAI.js" defer></script>
+    <script src="./js/ChessUI.js" defer></script>
+    <script src="./js/ChessMain.js" defer></script>
+</head>
+
+<body>
+
+    <main class="chess-container">
+
+        <h1>チェス CPU対戦</h1>
+
+        <div class="game-information">
+
+            <p id="turnText">あなたの番です（白）</p>
+
+            <p id="statusText">対局を開始できます。</p>
+
+        </div>
+
+        <div class="game-layout">
+
+            <section class="board-area">
+
+                <div id="chessBoard" class="chess-board"></div>
+
+                <div id="promotionArea" class="promotion-area hidden">
+
+                    <p>成る駒を選択してください</p>
+
+                    <button type="button" data-piece="q">クイーン</button>
+                    <button type="button" data-piece="r">ルーク</button>
+                    <button type="button" data-piece="b">ビショップ</button>
+                    <button type="button" data-piece="n">ナイト</button>
+
+                </div>
+
+                <div class="control-area">
+
+                    <button type="button" id="undoButton">
+                        一手戻す
+                    </button>
+
+                    <button type="button" id="restartButton">
+                        新しいゲーム
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section class="history-area">
+
+                <h2>棋譜</h2>
+
+                <div id="historyList" class="history-list"></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

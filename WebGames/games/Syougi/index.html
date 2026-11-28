@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>将棋 CPU対戦</title>
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script src="./js/shogi.js" defer></script>
+    <script src="./js/board.js" defer></script>
+    <script src="./js/ai.js" defer></script>
+    <script src="./js/ui.js" defer></script>
+    <script src="./js/main.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <h1>将棋 CPU対戦</h1>
+
+        <div class="status">
+            <p id="message">あなたの番です（先手）</p>
+            <p id="turn">手番：先手</p>
+        </div>
+
+        <div class="game-area">
+            <section class="hand-area">
+                <h2>CPUの持ち駒</h2>
+                <div id="cpuHand" class="hand"></div>
+            </section>
+
+            <div id="board" class="board"></div>
+
+            <section class="hand-area">
+                <h2>あなたの持ち駒</h2>
+                <div id="playerHand" class="hand"></div>
+            </section>
+        </div>
+
+        <div class="controls">
+            <button id="newGameButton">新しい対局</button>
+            <button id="cancelButton">選択解除</button>
+        </div>
+    </main>
+</body>
+</html>

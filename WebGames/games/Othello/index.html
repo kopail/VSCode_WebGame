@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>オセロ CPU対戦</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- 読み込み順序が重要 -->
+    <script src="js/board.js" defer></script>
+    <script src="js/cpu.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>オセロ</h1>
+        <p>CPU対戦ゲーム</p>
+    </header>
+
+    <main>
+
+        <section class="game-info">
+
+            <div class="score-box">
+                <div class="stone black"></div>
+                <span>あなた（黒）</span>
+                <strong id="blackScore">2</strong>
+            </div>
+
+            <div class="score-box">
+                <div class="stone white"></div>
+                <span>CPU（白）</span>
+                <strong id="whiteScore">2</strong>
+            </div>
+
+        </section>
+
+        <div id="turnMessage">
+            あなたの番です
+        </div>
+
+        <div id="board"></div>
+
+        <div class="button-area">
+            <button id="newGameButton">新しいゲーム</button>
+        </div>
+
+        <div id="resultMessage"></div>
+
+    </main>
+
+    <footer>
+        <p>Othello CPU Battle</p>
+    </footer>
+
+</body>
+</html>

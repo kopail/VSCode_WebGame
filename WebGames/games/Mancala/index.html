@@ -1,0 +1,72 @@
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>マンカラ CPU対戦</title>
+
+    <button id="newGameButton">新しいゲーム</button>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script defer src="./js/MancalaGame.js" defer></script>
+    <script defer src="./js/MancalaCPU.js" defer></script>
+    <script defer src="./js/MancalaMain.js" defer></script>
+
+
+<section class="game-info">
+
+    <div class="player-info">
+        <h2>CPU</h2>
+        <p>獲得した石</p>
+        <span id="cpuScore">0</span>
+    </div>
+
+    <div class="status">
+        <h2 id="gameStatus">あなたの番です</h2>
+        <p id="message">穴を選択してください。</p>
+    </div>
+
+    <div class="player-info">
+        <h2>PLAYER</h2>
+        <p>獲得した石</p>
+        <span id="playerScore">0</span>
+    </div>
+
+</section>
+
+<section class="board">
+
+    <div class="goal cpu-goal">
+        <h3>CPU GOAL</h3>
+        <span id="cpuGoal">0</span>
+    </div>
+
+    <div class="holes-area">
+
+        <div class="hole-row">
+            <div class="side-label">CPU</div>
+
+            <div id="cpuHoles" class="hole-container"></div>
+        </div>
+
+        <div class="hole-row">
+            <div class="side-label">YOU</div>
+
+            <div id="playerHoles" class="hole-container"></div>
+        </div>
+
+    </div>
+
+    <div class="goal player-goal">
+        <h3>PLAYER GOAL</h3>
+        <span id="playerGoal">0</span>
+    </div>
+
+</section>
+
+<section class="controls">
+    <button id="newGameButton">新しいゲーム</button>
+</section>
+
+</head>

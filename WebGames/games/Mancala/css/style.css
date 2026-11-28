@@ -1,0 +1,67 @@
+
+/* 移動先マーカーの表示修正 */
+
+.square {
+    position: relative;
+    overflow: hidden;
+}
+
+/* 駒がないマスへの移動先 */
+
+.square.legal-target::after {
+    content: "";
+    position: absolute;
+
+    width: 22%;
+    height: 22%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: #087cff;
+
+    border-radius: 50%;
+
+    opacity: 0.85;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+/* 相手の駒があるマスへの移動先 */
+
+.square.capture-target::after {
+    content: "";
+
+    position: absolute;
+
+    width: 85%;
+    height: 85%;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 5px solid #087cff;
+
+    border-radius: 50%;
+
+    box-sizing: border-box;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+/* 駒はマーカーより手前に表示 */
+
+.square .piece {
+    position: relative;
+    z-index: 2;
+
+    pointer-events: none;
+}

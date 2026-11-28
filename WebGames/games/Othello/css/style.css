@@ -1,0 +1,159 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #e8edf2;
+    font-family: "Meiryo", sans-serif;
+    text-align: center;
+    color: #263238;
+}
+
+header {
+    background: #173b2c;
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin-bottom: 20px;
+}
+
+.score-box {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    min-width: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.score-box strong {
+    font-size: 25px;
+}
+
+.stone {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+.black {
+    background: #111;
+}
+
+.white {
+    background: white;
+    border: 1px solid #aaa;
+}
+
+#turnMessage {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: min(90vw, 480px);
+    aspect-ratio: 1 / 1;
+    margin: auto;
+    background: #075d32;
+    border: 5px solid #064321;
+}
+
+.cell {
+    border: 1px solid #063e21;
+    background: #078344;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+}
+
+.cell:hover {
+    background: #0a9950;
+}
+
+.stone-piece {
+    width: 82%;
+    height: 82%;
+    border-radius: 50%;
+    box-shadow: 2px 3px 4px rgba(0,0,0,0.35);
+}
+
+.stone-piece.black {
+    background: radial-gradient(circle at 35% 30%, #555, #000 70%);
+}
+
+.stone-piece.white {
+    background: radial-gradient(circle at 35% 30%, #fff, #ccc 80%);
+}
+
+.legal-marker {
+    width: 18%;
+    height: 18%;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.45);
+}
+
+.button-area {
+    margin: 25px;
+}
+
+button {
+    padding: 12px 30px;
+    background: #176b43;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0e4e30;
+}
+
+#resultMessage {
+    font-size: 23px;
+    font-weight: bold;
+    margin: 20px;
+}
+
+footer {
+    color: #777;
+    padding: 20px;
+}
+
+@media (max-width: 480px) {
+    .game-info {
+        gap: 10px;
+    }
+
+    .score-box {
+        min-width: 110px;
+        padding: 10px;
+    }
+}
