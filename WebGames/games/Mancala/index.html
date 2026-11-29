@@ -1,72 +1,229 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>マンカラ CPU対戦</title>
 
-    <button id="newGameButton">新しいゲーム</button>
+    <!-- ================================= -->
+    <!-- CSS読み込み -->
+    <!-- ================================= -->
 
     <link rel="stylesheet" href="./css/style.css">
 
-    <script defer src="./js/MancalaGame.js" defer></script>
-    <script defer src="./js/MancalaCPU.js" defer></script>
-    <script defer src="./js/MancalaMain.js" defer></script>
+    <!-- ================================= -->
+    <!-- JavaScript読み込み -->
+    <!-- ================================= -->
 
-
-<section class="game-info">
-
-    <div class="player-info">
-        <h2>CPU</h2>
-        <p>獲得した石</p>
-        <span id="cpuScore">0</span>
-    </div>
-
-    <div class="status">
-        <h2 id="gameStatus">あなたの番です</h2>
-        <p id="message">穴を選択してください。</p>
-    </div>
-
-    <div class="player-info">
-        <h2>PLAYER</h2>
-        <p>獲得した石</p>
-        <span id="playerScore">0</span>
-    </div>
-
-</section>
-
-<section class="board">
-
-    <div class="goal cpu-goal">
-        <h3>CPU GOAL</h3>
-        <span id="cpuGoal">0</span>
-    </div>
-
-    <div class="holes-area">
-
-        <div class="hole-row">
-            <div class="side-label">CPU</div>
-
-            <div id="cpuHoles" class="hole-container"></div>
-        </div>
-
-        <div class="hole-row">
-            <div class="side-label">YOU</div>
-
-            <div id="playerHoles" class="hole-container"></div>
-        </div>
-
-    </div>
-
-    <div class="goal player-goal">
-        <h3>PLAYER GOAL</h3>
-        <span id="playerGoal">0</span>
-    </div>
-
-</section>
-
-<section class="controls">
-    <button id="newGameButton">新しいゲーム</button>
-</section>
+    <script src="./js/MancalaGame.js" defer></script>
+    <script src="./js/MancalaCPU.js" defer></script>
+    <script src="./js/MancalaMain.js" defer></script>
 
 </head>
+
+<body>
+
+    <!-- ================================= -->
+    <!-- ヘッダー -->
+    <!-- ================================= -->
+
+    <header>
+
+        <h1>マンカラ</h1>
+
+        <p>CPU対戦ゲーム</p>
+
+    </header>
+
+
+    <main>
+
+        <!-- ================================= -->
+        <!-- プレイヤー情報 -->
+        <!-- ================================= -->
+
+        <section class="game-info">
+
+            <!-- CPU情報 -->
+
+            <div class="player-info">
+
+                <h2>CPU</h2>
+
+                <p>獲得した石</p>
+
+                <span id="cpuScore">0</span>
+
+            </div>
+
+
+            <!-- ゲーム状態 -->
+
+            <div class="status">
+
+                <h2 id="gameStatus">
+                    あなたの番です
+                </h2>
+
+                <p id="message">
+                    穴を選択してください。
+                </p>
+
+            </div>
+
+
+            <!-- プレイヤー情報 -->
+
+            <div class="player-info">
+
+                <h2>PLAYER</h2>
+
+                <p>獲得した石</p>
+
+                <span id="playerScore">0</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- マンカラ盤面 -->
+        <!-- ================================= -->
+
+        <section class="board">
+
+
+            <!-- CPUゴール -->
+
+            <div class="goal cpu-goal">
+
+                <h3>CPU GOAL</h3>
+
+                <span id="cpuGoal">0</span>
+
+            </div>
+
+
+            <!-- 穴の配置 -->
+
+            <div class="holes-area">
+
+
+                <!-- CPU側 -->
+
+                <div class="hole-row">
+
+                    <div class="side-label">
+                        CPU
+                    </div>
+
+                    <div
+                        id="cpuHoles"
+                        class="hole-container">
+                    </div>
+
+                </div>
+
+
+                <!-- プレイヤー側 -->
+
+                <div class="hole-row">
+
+                    <div class="side-label">
+                        YOU
+                    </div>
+
+                    <div
+                        id="playerHoles"
+                        class="hole-container">
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- プレイヤーゴール -->
+
+            <div class="goal player-goal">
+
+                <h3>PLAYER GOAL</h3>
+
+                <span id="playerGoal">0</span>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 操作ボタン -->
+        <!-- ================================= -->
+
+        <section class="controls">
+
+            <button id="newGameButton">
+                新しいゲーム
+            </button>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 遊び方 -->
+        <!-- ================================= -->
+
+        <section class="rules">
+
+            <h2>遊び方</h2>
+
+            <ul>
+
+                <li>
+                    自分側の穴をクリックして石を配ります。
+                </li>
+
+                <li>
+                    ゴールに最後の石が入ると連続して行動できます。
+                </li>
+
+                <li>
+                    自分の空穴に最後の石が入ると向かい側の石を獲得します。
+                </li>
+
+                <li>
+                    どちらかの陣地の穴がすべて空になるとゲーム終了です。
+                </li>
+
+                <li>
+                    最終的にゴールの石が多い方が勝利です。
+                </li>
+
+            </ul>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================================= -->
+    <!-- フッター -->
+    <!-- ================================= -->
+
+    <footer>
+
+        <p>Mancala CPU Battle</p>
+
+    </footer>
+
+
+</body>
+
+</html>

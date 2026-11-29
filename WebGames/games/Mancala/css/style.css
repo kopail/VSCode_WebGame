@@ -1,67 +1,315 @@
 
-/* 移動先マーカーの表示修正 */
-
-.square {
-    position: relative;
-    overflow: hidden;
-}
-
-/* 駒がないマスへの移動先 */
-
-.square.legal-target::after {
-    content: "";
-    position: absolute;
-
-    width: 22%;
-    height: 22%;
-
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    background: #087cff;
-
-    border-radius: 50%;
-
-    opacity: 0.85;
-
-    pointer-events: none;
-
-    z-index: 1;
-}
-
-/* 相手の駒があるマスへの移動先 */
-
-.square.capture-target::after {
-    content: "";
-
-    position: absolute;
-
-    width: 85%;
-    height: 85%;
-
-    top: 50%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    border: 5px solid #087cff;
-
-    border-radius: 50%;
-
+* {
     box-sizing: border-box;
-
-    pointer-events: none;
-
-    z-index: 1;
 }
 
-/* 駒はマーカーより手前に表示 */
+body {
+    margin: 0;
+    padding: 20px;
 
-.square .piece {
-    position: relative;
-    z-index: 2;
+    background: #f3eadb;
+    color: #382719;
 
-    pointer-events: none;
+    font-family:
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
+
+    text-align: center;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #80664e;
+}
+
+main {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+/* プレイヤー情報 */
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.player-info,
+.status {
+    flex: 1;
+
+    padding: 15px;
+
+    background: #fffaf0;
+    border-radius: 12px;
+
+    box-shadow: 0 3px 8px #00000015;
+}
+
+.player-info h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.player-info span {
+    font-size: 30px;
+    font-weight: bold;
+    color: #b56b22;
+}
+
+.status h2 {
+    font-size: 20px;
+    color: #a45a18;
+}
+
+.status p {
+    font-size: 14px;
+}
+
+/* マンカラ盤 */
+
+.board {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 25px 15px;
+
+    background: #a96d39;
+
+    border: 8px solid #70421e;
+    border-radius: 25px;
+
+    box-shadow:
+        inset 0 0 15px #42240f,
+        0 8px 15px #00000030;
+}
+
+/* ゴール */
+
+.goal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    width: 115px;
+    min-width: 90px;
+
+    border-radius: 50px;
+
+    color: white;
+    background: #5b351d;
+
+    box-shadow:
+        inset 0 5px 10px #00000080,
+        0 2px 5px #00000050;
+}
+
+.goal h3 {
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.goal span {
+    font-size: 35px;
+    font-weight: bold;
+}
+
+/* 穴のエリア */
+
+.holes-area {
+    flex: 1;
+    min-width: 0;
+}
+
+.hole-row {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.side-label {
+    width: 45px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+}
+
+.hole-container {
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    flex: 1;
+    gap: 7px;
+}
+
+/* 穴 */
+
+.hole {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    border: 5px solid #754722;
+    border-radius: 50%;
+
+    background: #e7c59a;
+
+    color: #4a2b16;
+
+    font-size: clamp(14px, 3vw, 25px);
+    font-weight: bold;
+
+    box-shadow:
+        inset 0 5px 10px #75472270,
+        0 3px 5px #00000030;
+}
+
+/* プレイヤー側 */
+
+.player-hole {
+    cursor: pointer;
+
+    background: #f4d49c;
+
+    transition:
+        transform 0.15s,
+        background 0.15s;
+}
+
+.player-hole:hover:not(:disabled) {
+    background: #ffe3ad;
+    transform: translateY(-5px);
+
+    border-color: #f7e0b2;
+}
+
+.hole:disabled {
+    cursor: default;
+    opacity: 0.85;
+}
+
+/* 操作ボタン */
+
+.controls {
+    margin: 30px 0;
+}
+
+.controls button {
+    padding: 13px 35px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #a45a18;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.controls button:hover {
+    background: #78400f;
+}
+
+/* ルール */
+
+.rules {
+    margin-top: 35px;
+    padding: 20px;
+
+    text-align: left;
+
+    background: #fffaf0;
+    border-radius: 12px;
+}
+
+.rules h2 {
+    text-align: center;
+}
+
+.rules li {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+/* フッター */
+
+footer {
+    margin-top: 40px;
+    color: #80664e;
+    font-size: 12px;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .game-info {
+        flex-wrap: wrap;
+    }
+
+    .status {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .board {
+        gap: 5px;
+        padding: 12px 5px;
+        border-width: 5px;
+    }
+
+    .goal {
+        width: 65px;
+        min-width: 55px;
+    }
+
+    .goal h3 {
+        font-size: 9px;
+    }
+
+    .goal span {
+        font-size: 24px;
+    }
+
+    .hole-row {
+        gap: 3px;
+    }
+
+    .side-label {
+        width: 25px;
+        font-size: 9px;
+    }
+
+    .hole-container {
+        gap: 3px;
+    }
+
+    .hole {
+        border-width: 2px;
+    }
 }
