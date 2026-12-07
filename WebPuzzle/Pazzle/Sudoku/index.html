@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sudoku</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/sudokuGenerator.js" defer></script>
+    <script src="js/sudokuBoard.js" defer></script>
+    <script src="js/sudokuUI.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <h1>Sudoku</h1>
+
+        <p class="description">
+            1～9の数字を入力して、数独を完成させましょう。
+        </p>
+
+        <!-- ゲーム状況 -->
+        <div class="game-info">
+
+            <span id="statusMessage">
+                新しい問題を生成しています...
+            </span>
+
+        </div>
+
+        <!-- 数独盤面 -->
+        <div id="sudokuBoard" class="sudoku-board"></div>
+
+        <!-- 数字入力 -->
+        <div class="number-panel">
+
+            <button class="number-button" data-number="1">1</button>
+            <button class="number-button" data-number="2">2</button>
+            <button class="number-button" data-number="3">3</button>
+            <button class="number-button" data-number="4">4</button>
+            <button class="number-button" data-number="5">5</button>
+            <button class="number-button" data-number="6">6</button>
+            <button class="number-button" data-number="7">7</button>
+            <button class="number-button" data-number="8">8</button>
+            <button class="number-button" data-number="9">9</button>
+
+        </div>
+
+        <!-- 操作ボタン -->
+        <div class="control-panel">
+
+            <button id="eraseButton">
+                消去
+            </button>
+
+            <button id="checkButton">
+                答え合わせ
+            </button>
+
+            <button id="giveUpButton">
+                ギブアップ
+            </button>
+
+            <button id="newGameButton">
+                新しい問題
+            </button>
+
+        </div>
+
+        <!-- ルール -->
+        <div class="rule-panel">
+
+            <h2>ルール</h2>
+
+            <ul>
+                <li>縦一列に1～9を一つずつ入れる。</li>
+                <li>横一列に1～9を一つずつ入れる。</li>
+                <li>3×3のブロック内に1～9を一つずつ入れる。</li>
+                <li>最初から配置されている数字は変更できない。</li>
+            </ul>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

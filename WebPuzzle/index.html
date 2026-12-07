@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WebPazzle</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>WebPazzle</h1>
+        <p>遊びたいパズルゲームを選択してください</p>
+    </header>
+
+    <main>
+
+        <!-- ゲーム選択画面 -->
+        <section id="gameSelect">
+
+            <div class="game-list">
+
+                <div class="game-card"
+                    onclick="launchGame('Minesweeper')">
+                    <div class="game-icon">💣</div>
+                    <h2>マインスイーパー</h2>
+                    <p>地雷を避けながらマスを開いていこう。</p>
+                    <button>ゲーム開始</button>
+                </div>
+
+                <div class="game-card"
+                    onclick="launchGame('Lights-Out')">
+                    <div class="game-icon">💡</div>
+                    <h2>ライツアウト</h2>
+                    <p>全てのライトを消灯させよう。</p>
+                    <button>ゲーム開始</button>
+                </div>
+
+                <div class="game-card"
+                    onclick="launchGame('15-puzzle')">
+                    <div class="game-icon">🔢</div>
+                    <h2>15パズル</h2>
+                    <p>数字を正しい順番に並べよう。</p>
+                    <button>ゲーム開始</button>
+                </div>
+
+                <div class="game-card"
+                    onclick="launchGame('Sudoku')">
+                    <div class="game-icon">🧩</div>
+                    <h2>数独</h2>
+                    <p>数字の重複を避けてマスを埋めよう。</p>
+                    <button>ゲーム開始</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ゲーム起動画面 -->
+        <section id="gameScreen" class="hidden">
+
+            <div class="game-header">
+                <button onclick="backToSelect()">
+                    ← ゲーム選択に戻る
+                </button>
+            </div>
+
+            <iframe
+                id="gameFrame"
+                src="about:blank"
+                title="パズルゲーム">
+            </iframe>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>WebPazzle</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

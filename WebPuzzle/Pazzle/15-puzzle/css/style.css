@@ -1,0 +1,197 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #e9edf3;
+
+    font-family:
+        Arial,
+        "Meiryo",
+        sans-serif;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 460px;
+
+    padding: 25px;
+
+    background: white;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.12);
+
+    text-align: center;
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 25px;
+
+    color: #263445;
+}
+
+.game-info {
+    display: flex;
+
+    justify-content: space-around;
+
+    margin-bottom: 20px;
+
+    gap: 15px;
+}
+
+.info-box {
+    flex: 1;
+
+    padding: 12px;
+
+    background: #f0f3f8;
+
+    border-radius: 10px;
+}
+
+.info-box span {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 13px;
+
+    color: #666;
+}
+
+.info-box strong {
+    font-size: 23px;
+
+    color: #263445;
+}
+
+.puzzle-board {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 7px;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    padding: 8px;
+
+    background: #cbd3df;
+
+    border-radius: 10px;
+}
+
+.puzzle-tile {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background: #4d83c5;
+
+    color: white;
+
+    font-size: clamp(20px, 6vw, 32px);
+
+    font-weight: bold;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    transition:
+        background 0.15s,
+        transform 0.1s;
+}
+
+.puzzle-tile:hover {
+    background: #386ba8;
+}
+
+.puzzle-tile:active {
+    transform: scale(0.94);
+}
+
+.puzzle-tile.empty {
+    background: #e9edf3;
+
+    cursor: default;
+}
+
+.button-area {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+button {
+    flex: 1;
+
+    padding: 13px 10px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #344f70;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+button:hover {
+    background: #243b58;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#gameMessage {
+    min-height: 24px;
+
+    margin-top: 20px;
+
+    color: #344f70;
+
+    font-weight: bold;
+}
+
+@media (max-width: 400px) {
+
+    .game-container {
+        padding: 15px;
+    }
+
+    .puzzle-board {
+        gap: 5px;
+        padding: 5px;
+    }
+
+}

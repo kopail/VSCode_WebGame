@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>15 Puzzle</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/PuzzleBoard.js" defer></script>
+    <script src="js/PuzzleMove.js" defer></script>
+    <script src="js/PuzzleShuffle.js" defer></script>
+    <script src="js/PuzzleTimer.js" defer></script>
+    <script src="js/PuzzleUI.js" defer></script>
+    <script src="js/PuzzleMain.js" defer></script>
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <h1>15 Puzzle</h1>
+
+        <div class="game-info">
+
+            <div class="info-box">
+                <span>移動回数</span>
+                <strong id="moveCount">0</strong>
+            </div>
+
+            <div class="info-box">
+                <span>経過時間</span>
+                <strong id="timer">00:00</strong>
+            </div>
+
+        </div>
+
+        <div id="puzzleBoard" class="puzzle-board"></div>
+
+        <div class="button-area">
+
+            <button id="shuffleButton">
+                シャッフル
+            </button>
+
+            <button id="resetButton">
+                リセット
+            </button>
+
+        </div>
+
+        <p id="gameMessage">
+            数字を移動して1から15まで順番に並べましょう！
+        </p>
+
+    </main>
+
+</body>
+
+</html>

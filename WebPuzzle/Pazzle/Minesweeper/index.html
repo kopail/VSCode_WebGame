@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>マインスイーパー</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <h1>MINESWEEPER</h1>
+
+        <!-- ゲーム情報 -->
+        <div class="game-info">
+
+            <!-- 残り地雷 -->
+            <div class="info-box">
+                <span>残り地雷</span>
+                <span id="mine-count">10</span>
+            </div>
+
+            <!-- 操作ボタン -->
+            <div class="button-area">
+
+                <button id="retry-button" class="retry-button">
+                    ↻ リトライ
+                </button>
+
+                <span id="game-face">🙂</span>
+
+                <button id="reset-button" class="reset-button">
+                    🔄 リセット
+                </button>
+
+            </div>
+
+            <!-- 時間 -->
+            <div class="info-box">
+                <span>時間</span>
+                <span id="timer">0</span>
+            </div>
+
+        </div>
+
+        <!-- 難易度 -->
+        <div class="difficulty-area">
+
+            <label for="difficulty">難易度：</label>
+
+            <select id="difficulty">
+
+                <option value="beginner">
+                    初級 (9×9 / 10個)
+                </option>
+
+                <option value="intermediate">
+                    中級 (16×16 / 40個)
+                </option>
+
+                <option value="advanced">
+                    上級 (16×30 / 99個)
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- ゲームメッセージ -->
+        <p id="message">
+            マスをクリックしてゲーム開始！
+        </p>
+
+        <!-- ゲーム盤面 -->
+        <div class="board-wrapper">
+
+            <div id="game-board" class="game-board"></div>
+
+        </div>
+
+        <!-- 操作説明 -->
+        <p class="help-text">
+            左クリック：マスを開く<br>
+            右クリック：旗を設置・解除
+        </p>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="js/config.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

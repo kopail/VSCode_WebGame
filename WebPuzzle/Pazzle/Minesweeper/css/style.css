@@ -1,0 +1,316 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+
+    font-family: Arial, sans-serif;
+
+    background: #20242b;
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    min-height: 100vh;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 950px;
+
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 25px;
+
+    font-size: 32px;
+    letter-spacing: 3px;
+
+    color: #8ecae6;
+}
+
+/* ゲーム情報 */
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+
+.info-box {
+    background: #111820;
+
+    border: 2px solid #52616b;
+    border-radius: 8px;
+
+    padding: 10px 20px;
+
+    min-width: 110px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.info-box span:first-child {
+    font-size: 13px;
+    color: #b8c7d1;
+}
+
+.info-box span:last-child {
+    font-size: 24px;
+    font-weight: bold;
+
+    color: #ffcc70;
+}
+
+/* 操作ボタン */
+
+.button-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+}
+
+/* 顔アイコン */
+
+#game-face {
+    font-size: 28px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 40px;
+}
+
+/* リトライ */
+
+.retry-button {
+    padding: 10px 14px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    color: white;
+    background: #2196f3;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.retry-button:hover {
+    background: #1976d2;
+}
+
+/* リセット */
+
+.reset-button {
+    padding: 10px 14px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    color: white;
+    background: #e67e22;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    background: #d35400;
+}
+
+/* 難易度 */
+
+.difficulty-area {
+    margin-bottom: 15px;
+}
+
+.difficulty-area select {
+    padding: 8px 12px;
+
+    font-size: 15px;
+
+    border-radius: 5px;
+}
+
+/* メッセージ */
+
+#message {
+    min-height: 25px;
+
+    font-weight: bold;
+
+    color: #8ecae6;
+}
+
+/* 盤面 */
+
+.board-wrapper {
+    width: 100%;
+    overflow: auto;
+
+    padding: 10px;
+
+    background: #111820;
+
+    border: 2px solid #52616b;
+    border-radius: 8px;
+}
+
+.game-board {
+    display: grid;
+
+    gap: 2px;
+
+    width: max-content;
+
+    margin: 0 auto;
+}
+
+/* マス */
+
+.cell {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    background: #aab7b8;
+
+    border: 3px outset #d5dcdd;
+
+    cursor: pointer;
+
+    user-select: none;
+}
+
+.cell:hover:not(.revealed) {
+    background: #d5dcdd;
+}
+
+.cell.revealed {
+    background: #dce3e5;
+
+    border: 1px solid #9ca3a8;
+
+    cursor: default;
+}
+
+.cell.flagged {
+    color: red;
+}
+
+.cell.mine {
+    background: #ff5252;
+}
+
+/* 数字の色 */
+
+.number-1 {
+    color: blue;
+}
+
+.number-2 {
+    color: green;
+}
+
+.number-3 {
+    color: red;
+}
+
+.number-4 {
+    color: darkblue;
+}
+
+.number-5 {
+    color: darkred;
+}
+
+.number-6 {
+    color: teal;
+}
+
+.number-7 {
+    color: black;
+}
+
+.number-8 {
+    color: gray;
+}
+
+/* 説明 */
+
+.help-text {
+    margin-top: 20px;
+
+    line-height: 1.8;
+
+    color: #bdc7d0;
+    font-size: 14px;
+}
+
+/* スマートフォン */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .game-info {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .info-box {
+        min-width: 85px;
+        padding: 8px;
+    }
+
+    .button-area {
+        gap: 5px;
+    }
+
+    .retry-button,
+    .reset-button {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .cell {
+        width: 30px;
+        height: 30px;
+
+        font-size: 15px;
+    }
+
+}

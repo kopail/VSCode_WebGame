@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lights Out</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/board.js" defer></script>
+    <script src="js/game.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <h1>Lights Out</h1>
+
+        <p class="description">
+            すべてのライトを消灯させよう！
+        </p>
+
+        <div class="game-info">
+
+            <div class="info-box">
+                <span>手数</span>
+                <strong id="moveCount">0</strong>
+            </div>
+
+            <div class="info-box">
+                <span>残り点灯数</span>
+                <strong id="lightCount">0</strong>
+            </div>
+
+        </div>
+
+        <div id="gameBoard" class="game-board">
+        </div>
+
+        <p id="message" class="message">
+            パネルをクリックしてゲーム開始！
+        </p>
+
+        <div class="button-area">
+
+            <button id="resetButton">
+                新しいゲーム
+            </button>
+
+        </div>
+
+        <p class="rule">
+            【ルール】<br>
+            パネルを押すと、そのパネルと上下左右の
+            パネルの点灯・消灯が切り替わります。<br>
+            すべてのパネルを消灯させるとクリアです。
+        </p>
+
+    </main>
+
+</body>
+
+</html>

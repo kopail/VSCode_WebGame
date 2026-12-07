@@ -1,0 +1,215 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #eef2f7;
+    font-family: Arial, "Meiryo", sans-serif;
+    color: #263238;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+h1 {
+    margin-top: 0;
+    color: #263b5e;
+}
+
+.description {
+    color: #666;
+}
+
+.game-info {
+    min-height: 35px;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+/* 数独盤面 */
+
+.sudoku-board {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+
+    width: 100%;
+    max-width: 495px;
+    aspect-ratio: 1 / 1;
+
+    margin: 0 auto 25px;
+
+    border: 3px solid #263238;
+}
+
+.sudoku-cell {
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid #b0bec5;
+
+    background-color: white;
+
+    font-size: clamp(15px, 4vw, 25px);
+    font-weight: bold;
+
+    cursor: pointer;
+    user-select: none;
+}
+
+/* 3×3ブロックの境界線 */
+
+.sudoku-cell:nth-child(3n) {
+    border-right: 2px solid #263238;
+}
+
+.sudoku-cell:nth-child(9n) {
+    border-right: none;
+}
+
+.sudoku-cell:nth-child(n+19):nth-child(-n+27),
+.sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+    border-bottom: 2px solid #263238;
+}
+
+/* 最初からある数字 */
+
+.sudoku-cell.fixed {
+    background-color: #e8edf3;
+    color: #263b5e;
+}
+
+/* 選択中 */
+
+.sudoku-cell.selected {
+    background-color: #90caf9;
+}
+
+/* 同じ行・列・ブロック */
+
+.sudoku-cell.related {
+    background-color: #edf5fc;
+}
+
+/* 同じ数字 */
+
+.sudoku-cell.same-number {
+    background-color: #c5e1f5;
+}
+
+/* 入力ミス */
+
+.sudoku-cell.error {
+    background-color: #ffcdd2;
+    color: #c62828;
+}
+
+/* 数字入力 */
+
+.number-panel {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 5px;
+
+    max-width: 495px;
+    margin: 0 auto 20px;
+}
+
+.number-button {
+    padding: 12px 0;
+    border: 1px solid #78909c;
+    border-radius: 5px;
+
+    background-color: #e3f2fd;
+    color: #263b5e;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.number-button:hover {
+    background-color: #90caf9;
+}
+
+/* 操作ボタン */
+
+.control-panel {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+.control-panel button {
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #455a80;
+    color: white;
+
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.control-panel button:hover {
+    background-color: #263b5e;
+}
+
+.rule-panel {
+    text-align: left;
+    padding: 15px;
+    background-color: #f5f7fa;
+    border-radius: 8px;
+}
+
+.rule-panel h2 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.rule-panel li {
+    margin-bottom: 7px;
+}
+
+/* スマートフォン対応 */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .game-container {
+        padding: 12px;
+    }
+
+    .number-button {
+        padding: 10px 0;
+        font-size: 17px;
+    }
+
+    .control-panel button {
+        padding: 10px;
+    }
+
+}
